@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kemitraan Strategis YPNJ</title>
+    <style>
+        :root {
+            --primary-color: #0d9488;
+            --primary-dark: #0f766e;
+            --accent-color: #f59e0b;
+            --accent-hover: #d97706;
+            --bg-light: #f3f4f6;
+            --text-dark: #374151;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        /* --- STYLING SLIDER --- */
+        .slider-container { position: relative; width: 100%; height: 85vh; overflow: hidden; background-color: #000; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; z-index: 0; }
+        .slide.active { opacity: 1; z-index: 1; }
+        .slide::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(rgba(13, 148, 136, 0.8), rgba(15, 118, 110, 0.9)); z-index: 1; }
+        .slide-content { position: relative; z-index: 2; color: white; padding: 0 20px; max-width: 900px; transform: translateY(20px); opacity: 0; transition: all 0.8s ease-out 0.5s; }
+        .slide.active .slide-content { transform: translateY(0); opacity: 1; }
+        .slide-content h1 { font-size: 3.5rem; margin-bottom: 10px; font-weight: 800; text-shadow: 2px 2px 5px rgba(0,0,0,0.3); }
+        .slide-content .quote { font-size: 1.4rem; font-style: italic; margin-bottom: 30px; font-weight: 300; line-height: 1.8; border-left: 4px solid var(--accent-color); padding-left: 15px; text-align: left; display: inline-block; }
+        .slider-nav { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; gap: 10px; }
+        .dot { width: 12px; height: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s; }
+        .dot.active { background-color: var(--accent-color); transform: scale(1.2); }
+
+        /* --- STYLING TOMBOL & UMUM --- */
+        .btn { display: inline-block; background-color: var(--accent-color); color: white; padding: 12px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: 5px; cursor: pointer; border: none; }
+        .btn:hover { background-color: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+        .btn-outline { background-color: transparent; border: 2px solid white; }
+        .btn-outline:hover { background-color: white; color: var(--primary-color); }
+        .btn-sm { padding: 8px 15px; font-size: 0.9rem; margin-top: 15px; }
+        .btn-outline-dark { background-color: transparent; border: 2px solid var(--accent-color); color: var(--accent-color); }
+        .btn-outline-dark:hover { background-color: var(--accent-color); color: white; }
+        
+        section { padding: 5rem 10%; }
+        .bg-light { background-color: var(--bg-light); }
+        h2 { text-align: center; color: var(--primary-dark); margin-bottom: 3rem; font-size: 2.2rem; }
+        
+        /* Grid 6 items */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; overflow: hidden; border: 1px solid #e5e7eb; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 180px; object-fit: cover; }
+        .card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card h3 { color: var(--primary-dark); margin-top: 0; margin-bottom: 10px; }
+        .card p { color: var(--text-light); font-size: 0.95rem; margin: 0 0 15px 0; flex-grow: 1; }
+
+        /* --- STYLING KHUSUS AREA PEMBAYARAN PREMIUM --- */
+        .payment-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .payment-card-section {
+            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            padding: 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .bank-badge { background: white; color: #0f766e; padding: 8px 15px; border-radius: 20px; font-weight: bold; display: inline-block; margin-bottom: 20px; font-size: 0.9rem; width: fit-content; }
+        .account-title { font-size: 1.1rem; opacity: 0.9; margin-bottom: 5px; }
+        .account-name { font-size: 1.5rem; font-weight: bold; margin-bottom: 25px; letter-spacing: 1px; }
+        .account-number-wrapper { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); margin-bottom: 20px; }
+        .account-number { font-size: 2.2rem; font-family: 'Courier New', Courier, monospace; font-weight: bold; letter-spacing: 4px; margin: 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        
+        .copy-btn { background: white; color: var(--primary-dark); border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .copy-btn:hover { background: var(--bg-light); transform: translateY(-2px); }
+
+        .payment-form-section { padding: 40px 40px 40px 0; }
+        .payment-form-section h3 { color: var(--primary-dark); margin-top: 0; font-size: 1.8rem; margin-bottom: 10px; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-dark); font-weight: 600; font-size: 0.95rem; }
+        .form-control { width: 100%; padding: 12px 15px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; font-family: inherit; box-sizing: border-box; transition: border-color 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1); }
+        .wa-btn { background-color: #25D366; width: 100%; text-align: center; box-sizing: border-box; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .wa-btn:hover { background-color: #1ea952; }
+
+        @media (max-width: 768px) {
+            .payment-wrapper { grid-template-columns: 1fr; }
+            .payment-form-section { padding: 20px; }
+        }
+
+        /* --- PDF SECTION --- */
+        .pdf-section { background-color: #333; padding: 3rem 5%; text-align: center; }
+        .pdf-section h2 { color: white; margin-bottom: 1rem; }
+        .pdf-section p { color: #d1d5db; margin-bottom: 2rem; }
+        .pdf-container { width: 100%; max-width: 1000px; height: 80vh; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); background-color: white; }
+        iframe { width: 100%; height: 100%; border: none; }
+        .fallback { padding: 50px; text-align: center; }
+        footer { background-color: #1f2937; color: white; text-align: center; padding: 4rem 10% 2rem; }
+        footer h2 { color: white; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="slider-container">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=1200&auto=format&fit=crop');">
+            <div class="slide-content">
+                <h1>Sinergi Nusantara Juara</h1>
+                <div class="quote">"Kekuatan sejati sebuah bangsa tidak terletak pada keseragaman, melainkan pada kolaborasi nyata dari keragaman nusantara."</div>
+                <div>
+                    <a href="#rekening-donasi" class="btn">Mulai Kolaborasi</a>
+                    <a href="#proposal-viewer" class="btn btn-outline">Pelajari Kemitraan</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1200&auto=format&fit=crop');">
+            <div class="slide-content">
+                <h1>Mahakarya Bagi Bangsa</h1>
+                <div class="quote">"Ubah beban pajak menjadi investasi. Setiap langkah yang kita dedikasikan hari ini adalah fondasi bagi mahakarya kemajuan bangsa di masa depan."</div>
+                <div>
+                    <a href="#rekening-donasi" class="btn">Salurkan CSR</a>
+                    <a href="#proposal-viewer" class="btn btn-outline">Lihat Proposal Lengkap</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1200&auto=format&fit=crop');">
+            <div class="slide-content">
+                <h1>Kepedulian Mengubah Hidup</h1>
+                <div class="quote">"Sebaik-baiknya investasi perusahaan adalah yang menumbuhkan harapan. Mari wujudkan program kepedulian sosial yang terukur, akuntabel, dan berdampak."</div>
+                <div>
+                    <a href="#rekening-donasi" class="btn">Gabung Program</a>
+                    <a href="#proposal-viewer" class="btn btn-outline">Detail Penyaluran</a>
+                </div>
+            </div>
+        </div>
+        <div class="slider-nav">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+    </div>
+
+    <section>
+        <h2>6 Pilar Ekosistem Juara</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=600&auto=format&fit=crop" alt="Pendidikan">
+                <div class="card-content">
+                    <h3>Scale Up! Academy</h3>
+                    <p>Pendidikan & pelatihan pemuda unggul untuk menciptakan talenta kompetitif.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600&auto=format&fit=crop" alt="Sosial">
+                <div class="card-content">
+                    <h3>Social Care</h3>
+                    <p>Kepedulian sosial yang terukur, berdampak langsung, dan tepat sasaran.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=600&auto=format&fit=crop" alt="Wirausaha">
+                <div class="card-content">
+                    <h3>Incubator Community</h3>
+                    <p>Inkubasi wirausaha muda inovatif yang mandiri dan berdaya saing.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop" alt="Business Unit">
+                <div class="card-content">
+                    <h3>Business Unit</h3>
+                    <p>Kemandirian finansial yayasan untuk memastikan CSR 100% tersalurkan ke program.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://infaqmasjidaim.netlify.app/penyiapan%20lahan.jpeg" alt="Infrastruktur">
+                <div class="card-content">
+                    <h3>Growth Masjid</h3>
+                    <p>Pemberdayaan infrastruktur sosial sebagai pusat peradaban masyarakat.</p>
+                    <a href="https://infaqmasjidaim.netlify.app/" target="_blank" class="btn btn-sm" style="background-color: var(--primary-dark);">Lihat Dashboard Live 🔴</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600&auto=format&fit=crop" alt="YPNJ Connect">
+                <div class="card-content">
+                    <h3>YPNJ Connect</h3>
+                    <p>Jaringan mitra & eksposur nasional untuk amplifikasi dampak sosial korporat Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light">
+        <h2>Mengapa Kami Berbeda?</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://placehold.co/600x300/0d9488/ffffff?text=Efisiensi+Pajak" alt="Pajak">
+                <div class="card-content">
+                    <h3>Efisiensi Pajak Sah</h3>
+                    <p>Donasi menjadi pengurang Penghasilan Bruto (Maks. 5%) sesuai PP No. 93 Tahun 2010.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/600x300/0f766e/ffffff?text=100%25+Tersalurkan" alt="Transparansi">
+                <div class="card-content">
+                    <h3>100% Untuk Program</h3>
+                    <p>CSR Anda tidak dipakai untuk operasional. Operasional didanai oleh Unit Bisnis Mandiri.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/600x300/f59e0b/ffffff?text=Dashboard+Digital" alt="Dashboard">
+                <div class="card-content">
+                    <h3>Dashboard Pelaporan</h3>
+                    <p>Akses pelaporan digital yang transparan, akuntabel, dan terintegrasi kapan saja.</p>
+                    <a href="https://infaqmasjidaim.netlify.app/" target="_blank" class="btn btn-sm btn-outline-dark">Demo Dashboard Masjid</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Opsi Kemitraan Strategis</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-content">
+                    <h3 style="font-size: 1.5rem; color: #f59e0b;">Paket SDM & Inovasi</h3>
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+                    <p>Mendanai pelatihan vokasional (Scale Up! Academy) & inkubasi wirausaha. Terpotong via kategori fasilitas pendidikan.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3 style="font-size: 1.5rem; color: #f59e0b;">Paket Infrastruktur</h3>
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+                    <p>Penyaluran CSR untuk pembangunan fisik & kepedulian sosial (Growth Masjid & Social Care).</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3 style="font-size: 1.5rem; color: #f59e0b;">Paket Kustom Terpadu</h3>
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+                    <p>Kombinasi lintas pilar yang dirancang khusus sesuai proyeksi laba & prioritas perusahaan Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rekening-donasi" class="bg-light">
+        <h2>Salurkan CSR / Donasi Anda</h2>
+        
+        <div class="payment-wrapper">
+            <div class="payment-card-section">
+                <div class="bank-badge">BANK SYARIAH INDONESIA (BSI)</div>
+                <div class="account-title">Nomor Rekening Resmi</div>
+                <div class="account-name">Yayasan Pemuda Nusantara Juara</div>
+                
+                <div class="account-number-wrapper">
+                    <p class="account-number" id="nomor-rekening">2020206673</p>
+                </div>
+                
+                <button class="copy-btn" onclick="copyRekening()" id="btn-copy">
+                    📋 Salin Nomor Rekening
+                </button>
+                <p style="font-size: 0.85rem; margin-top: 20px; opacity: 0.8; text-align: center;">
+                    *Pastikan nama pemilik rekening sesuai sebelum melakukan transfer.
+                </p>
+            </div>
+
+            <div class="payment-form-section">
+                <h3>Konfirmasi Transfer</h3>
+                <p style="color: var(--text-light); margin-bottom: 25px; font-size: 0.95rem;">
+                    Isi form di bawah agar sistem dapat menyusun draft konfirmasi untuk mempercepat penerbitan <strong>Kuitansi Bukti Terima</strong> Anda.
+                </p>
+
+                <div class="form-group">
+                    <label for="nama_donatur">Nama Perusahaan / Donatur</label>
+                    <input type="text" id="nama_donatur" class="form-control" placeholder="Contoh: PT Bangun Negeri">
+                </div>
+
+                <div class="form-group">
+                    <label for="nominal_transfer">Nominal Transfer (Rp)</label>
+                    <input type="number" id="nominal_transfer" class="form-control" placeholder="Contoh: 10000000">
+                </div>
+
+                <div class="form-group">
+                    <label for="pilihan_program">Peruntukan Dana</label>
+                    <select id="pilihan_program" class="form-control">
+                        <option value="Donasi Umum / Bebas">Donasi Umum / Tidak Terikat</option>
+                        <option value="Paket SDM & Inovasi">Paket SDM & Inovasi</option>
+                        <option value="Paket Infrastruktur (Growth Masjid)">Paket Infrastruktur (Growth Masjid)</option>
+                        <option value="Paket Kustom">Paket Kustom CSR</option>
+                    </select>
+                </div>
+
+                <button class="btn wa-btn" onclick="kirimKonfirmasiWA()">
+                    Kirim Konfirmasi & Minta Kuitansi 📲
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="proposal-viewer" class="pdf-section">
+        <h2>Proposal Kemitraan Lengkap</h2>
+        <p>Silakan pelajari detail program, pelaporan, dan legalitas kami pada dokumen di bawah ini.</p>
+        <div class="pdf-container">
+            <iframe src="Program Kemitraan CSR Perusahaan atau Donatur Yayasan Pemuda Nusantara Juara.pdf#toolbar=0" title="Proposal YPNJ">
+                <div class="fallback">
+                    <p style="color: #333;">Browser Anda tidak mendukung pratinjau PDF langsung.</p>
+                    <a href="Program Kemitraan CSR Perusahaan atau Donatur Yayasan Pemuda Nusantara Juara.pdf" download class="btn" style="background-color: #0d9488;">Unduh Proposal PDF</a>
+                </div>
+            </iframe>
+        </div>
+        <div style="margin-top: 2rem;">
+            <a href="Program Kemitraan CSR Perusahaan atau Donatur Yayasan Pemuda Nusantara Juara.pdf" download class="btn btn-outline" style="border-color: #6b7280; color: white;">⬇ Unduh File PDF</a>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Mulai Perjalanan Investasi Sosial Anda Hari Ini</h2>
+        <p>"Bukan sekadar memberi, tapi berinvestasi pada masa depan bangsa."</p>
+        <br>
+        <a href="http://wa.me/6287787187428" class="btn" target="_blank">Chat WhatsApp (0877-8718-7428)</a>
+        <div style="margin-top: 40px; border-top: 1px solid #374151; padding-top: 20px;">
+            <p style="color: #9ca3af; font-size: 0.9rem;">&copy; 2026 Yayasan Pemuda Nusantara Juara | www.ypnj.or.id</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- SCRIPT SLIDER ---
+        let slideIndex = 0;
+        let slides = document.querySelectorAll('.slide');
+        let dots = document.querySelectorAll('.dot');
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide) => slide.classList.remove('active'));
+            dots.forEach((dot) => dot.classList.remove('active'));
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            slideIndex = (slideIndex + 1) % slides.length;
+            showSlide(slideIndex);
+        }
+
+        function currentSlide(index) {
+            slideIndex = index;
+            showSlide(slideIndex);
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 6000);
+        }
+        resetInterval();
+
+        // --- SCRIPT COPY REKENING ---
+        function copyRekening() {
+            const rekNumber = document.getElementById("nomor-rekening").innerText;
+            const btn = document.getElementById("btn-copy");
+            
+            navigator.clipboard.writeText(rekNumber).then(() => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = "✅ Berhasil Disalin!";
+                btn.style.backgroundColor = "#d1fae5";
+                btn.style.color = "#065f46";
+                
+                setTimeout(() => {
+                    btn.innerHTML = "📋 Salin Nomor Rekening";
+                    btn.style.backgroundColor = "white";
+                    btn.style.color = "var(--primary-dark)";
+                }, 3000);
+            }).catch(err => {
+                alert('Gagal menyalin: ', err);
+            });
+        }
+
+        // --- SCRIPT KONFIRMASI WA ---
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        }
+
+        function kirimKonfirmasiWA() {
+            const nama = document.getElementById("nama_donatur").value;
+            const nominal = document.getElementById("nominal_transfer").value;
+            const program = document.getElementById("pilihan_program").value;
+
+            if(!nama || !nominal) {
+                alert("Mohon isi Nama Donatur dan Nominal Transfer terlebih dahulu.");
+                return;
+            }
+
+            const pesan = `*KONFIRMASI TRANSFER CSR / DONASI YPNJ*%0A%0A` +
+                          `Halo Tim YPNJ, saya ingin mengonfirmasi transfer dana dengan detail berikut:%0A%0A` +
+                          `🏢 *Nama/Perusahaan*: ${nama}%0A` +
+                          `💰 *Nominal*: ${formatRupiah(nominal)}%0A` +
+                          `🎯 *Peruntukan*: ${program}%0A%0A` +
+                          `_Mohon dicek pada mutasi BSI YPNJ. Saya juga melampirkan bukti transfer pada pesan ini (silakan upload gambar)._%0A%0A` +
+                          `Tolong diterbitkan *Kuitansi Bukti Terima Resmi* untuk keperluan pelaporan kami. Terima kasih.`;
+
+            // URL WA diupdate ke nomor baru 087787187428
+            window.open(`https://wa.me/6287787187428?text=${pesan}`, '_blank');
+        }
+    </script>
+</body>
+</html>
